@@ -7,7 +7,7 @@ metadata:
 rules:
 - apiGroups: [""]
   resources: ["configmaps"]
-  verbs: ["patch", "get", "list"]
+  verbs: ["create", "patch", "get", "list"]
 ---
 # Binds above role to spire-server service account
 kind: RoleBinding

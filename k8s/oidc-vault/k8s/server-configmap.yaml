@@ -56,8 +56,16 @@ data:
         }
       }
 
-      Notifier "k8sbundle" {
+      BundlePublisher "k8s_configmap" {
         plugin_data {
+          clusters = {
+            "local" = {
+              namespace = "spire"
+              configmap_name = "spire-bundle"
+              configmap_key = "bundle.crt"
+              format = "pem"
+            }
+          }
         }
       }
     }
