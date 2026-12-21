@@ -3,7 +3,7 @@
 
 This tutorial builds on the [Kubernetes Quickstart Tutorial](https://spiffe.io/docs/latest/try/getting-started-k8s/) to demonstrate how to configure SPIRE to provide service identity dynamically in the form of X.509 certificates that will be consumed by Envoy secret discovery service (SDS). The changes required to implement X.509 SVID authentication are shown here as a delta to that tutorial, so you should run, or at least read through, the Kubernetes Quickstart Tutorial first.
 
-To illustrate X.509 authentication, we create a simple scenario with three services. One service will be the backend that is a simple nginx instance serving static data. On the other side, we run two instances of the `Symbank` demo banking application acting as the frontend services. The `Symbank` frontend services send HTTP requests to the nginx backend to get the user account details.
+To illustrate X.509 authentication, we create a simple scenario with three services. One service will be the backend that is a simple nginx instance serving static data. On the other side, we run two instances of the [`Fezzibank`](../fezzibank-webapp) demo banking application acting as the frontend services. The `Fezzibank` frontend services send HTTP requests to the nginx backend to get the user account details.
 
 ![SPIRE Envoy integration diagram][diagram]
 
@@ -57,6 +57,17 @@ Apply metallb configuration
 $ kubectl apply -f metallb-config.yaml
 ```
 
+## Fezzibank image
+
+The frontend services run `Fezzibank`, a small demo banking web application. Its source code is in the [`k8s/fezzibank-webapp`](../fezzibank-webapp) directory, and you need to build its image before deploying the workloads.
+A script is provided to build the image and load it into a `kind` or `minikube` cluster. From the `k8s/envoy-x509` directory, run:
+
+```console
+$ bash ../fezzibank-webapp/build.sh kind
+```
+
+If your cluster can't use images loaded this way, push the image to a registry your cluster can pull from, and set the `image` of the `frontend` container in `k8s/frontend/frontend-deployment.yaml` and `k8s/frontend-2/frontend-2-deployment.yaml` to that location.
+
 # Envoy SDS Support
 
 The SPIRE Agent has native support for the Envoy Secret Discovery Service (SDS). SDS is served over the same Unix domain socket as the Workload API and Envoy processes connecting to SDS are attested as workloads.
@@ -64,9 +75,9 @@ The SPIRE Agent has native support for the Envoy Secret Discovery Service (SDS).
 
 # Part 1: Run Workloads
 
-Now let's deploy the workloads we'll use in this tutorial. It consists of three workloads: as mentioned before, two instances of the `Symbank` demo application will act as frontend services and the other, an instance of _nginx_ serving static files, will be the backend service.
+Now let's deploy the workloads we'll use in this tutorial. It consists of three workloads: as mentioned before, two instances of the `Fezzibank` demo application will act as frontend services and the other, an instance of _nginx_ serving static files, will be the backend service.
 
-To make a distinction between the two instances of the `Symbank` application, let's call one `frontend` and the other `frontend-2`. The former is configured to present data related to the user _Jacob Marley_ and the second will show account details for the user _Alex Fergus_.
+To make a distinction between the two instances of the `Fezzibank` application, let's call one `frontend` and the other `frontend-2`. The former is configured to present data related to the user _Jacob Marley_ and the second will show account details for the user _Alex Fergus_.
 
 ## Deploy all Workloads
 
@@ -81,8 +92,8 @@ configmap/backend-profile-json-data created
 configmap/backend-transactions-json-data created
 configmap/frontend-2-envoy created
 configmap/frontend-envoy created
-configmap/symbank-webapp-2-config created
-configmap/symbank-webapp-config created
+configmap/fezzibank-webapp-2-config created
+configmap/fezzibank-webapp-config created
 service/backend-envoy created
 service/frontend-2 created
 service/frontend created
@@ -97,7 +108,7 @@ The `kubectl apply` command creates the following resources:
    * Several Configmaps:
       * _*-json-data_ are used to provide static files to the nginx instance running as the backend service.
       * _*-envoy_ contains the Envoy configuration for each workload.
-      * _symbank-webapp-*_ contains the configuration supplied to each instance of the frontend services.
+      * _fezzibank-webapp-*_ contains the configuration supplied to each instance of the frontend services.
 
 The next two sections focus on the settings needed to configure Envoy. 
 
@@ -285,7 +296,7 @@ On the other hand, you can check that the `frontend` service is still able to ge
 
 Envoy provides a Role Based Access Control (RBAC) HTTP filter that checks the request based on a list of policies. A policy consists of permissions and principals, where the principal specifies the downstream client identities of the request, for example, the URI SAN of the downstream client certificate. So we can use the SPIFFE ID assigned to the service to create policies that allow for more granular access control.
 
-The `Symbank` demo application consumes three different endpoints to get all the information about the bank account. The `/profiles` endpoint provides the name and the address of the account's owner. The other two endpoints, `/balances` and `/transactions`, provide the balance and transactions for the account.
+The `Fezzibank` demo application consumes three different endpoints to get all the information about the bank account. The `/profiles` endpoint provides the name and the address of the account's owner. The other two endpoints, `/balances` and `/transactions`, provide the balance and transactions for the account.
 
 To demonstrate an Envoy RBAC filter, we can create a policy that allows the `frontend` service to obtain only data from the `/profile` endpoint and deny requests sent to other endpoints. This is achieved by defining a policy with a principal that matches the SPIFFE ID of the service and the permissions to allow only GET requests to the `/profiles` resource.
 

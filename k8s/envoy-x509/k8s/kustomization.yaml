@@ -17,12 +17,12 @@ configMapGenerator:
 - name: frontend-envoy
   files:
     - frontend/config/envoy.yaml    
-- name: symbank-webapp-config
+- name: fezzibank-webapp-config
   files:
-    - frontend/config/symbank-webapp.conf
-- name: symbank-webapp-2-config
+    - frontend/config/fezzibank-webapp.conf
+- name: fezzibank-webapp-2-config
   files:
-    - frontend-2/config/symbank-webapp-2.conf
+    - frontend-2/config/fezzibank-webapp-2.conf
 - name: frontend-2-envoy
   files:
     - frontend-2/config/envoy.yaml          

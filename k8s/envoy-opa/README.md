@@ -28,6 +28,12 @@ Before proceeding, review the following:
 * You'll need access to the Kubernetes environment configured when going through the [SPIRE Envoy-X.509 Tutorial](../envoy-x509/README.md). Optionally, you can create the Kubernetes environment with the `pre-set-env.sh` script described just below.
 * Required YAML files for this tutorial can be found in the `k8s/envoy-opa` directory in https://github.com/spiffe/spire-tutorials. If you didn't already clone the spire-tutorials repository please do so now.
 
+The frontend services run the `Fezzibank` demo application, built from [`k8s/fezzibank-webapp`](../fezzibank-webapp). If you didn't build its image during the [SPIRE Envoy-X.509 Tutorial](../envoy-x509/README.md), build it and load it into your cluster. A script is provided for `kind` and `minikube`. From the `k8s/envoy-opa` directory, run:
+
+```console
+$ bash ../fezzibank-webapp/build.sh kind
+```
+
 If the Kubernetes _Configure Envoy to Perform X.509 SVID Authentication_ tutorial environment is not available, you can use the following script to create it and use it as starting point for this tutorial. From the `k8s/envoy-opa` directory, run the following Bash script:
 
 ```console
