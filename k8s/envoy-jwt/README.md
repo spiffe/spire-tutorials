@@ -55,6 +55,14 @@ An script is provided to facilitate building and import using `kind` or `minikub
 $ bash ./scripts/build-helper.sh kind
 ```
 
+## Fezzibank image
+
+The frontend services run the `Fezzibank` demo application, built from [`k8s/fezzibank-webapp`](../fezzibank-webapp). If you didn't build its image during the [SPIRE Envoy-X.509 Tutorial](../envoy-x509/README.md), build it and load it into your cluster now. From the `k8s/envoy-jwt` directory, run:
+
+```console
+$ bash ../fezzibank-webapp/build.sh kind
+```
+
 ## Previous SPIRE instalation
 
 Before proceeding, review the following:

@@ -27,13 +27,13 @@ spec:
           readOnly: true          
       - name: frontend-2
         imagePullPolicy: IfNotPresent
-        image: us.gcr.io/scytale-registry/symbank-webapp@sha256:a1c9b1d14e14bd1a4e75698a4f153680d2a08e6f8d1f2d7110bff63d39228a75
-        command: ["/opt/symbank-webapp/symbank-webapp", "-config", "/run/symbank-webapp/config/symbank-webapp-2.conf"]
+        image: fezzibank-webapp:latest
+        command: ["/opt/fezzibank-webapp/fezzibank-webapp", "-config", "/run/fezzibank-webapp/config/fezzibank-webapp-2.conf"]
         ports:
         - containerPort: 3002
         volumeMounts:
-        - name: symbank-webapp-2-config
-          mountPath: /run/symbank-webapp/config
+        - name: fezzibank-webapp-2-config
+          mountPath: /run/fezzibank-webapp/config
       volumes:
       - name: envoy-config
         configMap:
@@ -42,6 +42,6 @@ spec:
         hostPath:
           path: /run/spire/sockets
           type: DirectoryOrCreate
-      - name: symbank-webapp-2-config
+      - name: fezzibank-webapp-2-config
         configMap:
-          name: symbank-webapp-2-config
+          name: fezzibank-webapp-2-config

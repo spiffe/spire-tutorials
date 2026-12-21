@@ -19,6 +19,9 @@ trap clean-env EXIT
 echo "${bb}Preparing environment...${nm}"
 clean-env
 
+# Builds the Fezzibank demo app image used by the frontend services
+bash "${DIR}"/../fezzibank-webapp/build.sh minikube
+
 # Build helper image
 bash "${DIR}"/scripts/build-helper.sh minikube
 
