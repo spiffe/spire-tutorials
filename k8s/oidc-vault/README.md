@@ -1,6 +1,8 @@
 # Using SPIRE and OIDC to Authenticate Workloads to Retrieve Vault Secrets
 
-This tutorial builds on the [Kubernetes Quickstart](https://spiffe.io/spire/try/getting-started-k8s/) guide to describe how to set up OIDC Federation between a SPIRE Server and a Vault server. This will allow a SPIRE-identified workload to authenticate against a federated Vault server by presenting no more than its JWT-SVID. Using this technique the workload won't need to authenticate itself against the Vault server using another authentication method like AppRole or Username & Password.
+This tutorial builds on [SPIRE from scratch on Kubernetes](https://spiffe.io/docs/latest/try/getting-started-k8s/) to describe how to set up OIDC Federation between a SPIRE Server and a Vault server. This will allow a SPIRE-identified workload to authenticate against a federated Vault server by presenting no more than its JWT-SVID. Using this technique the workload won't need to authenticate itself against the Vault server using another authentication method like AppRole or Username & Password.
+
+These instructions use the resource names and registrations from the manifests tutorial. They do not apply directly to a Helm installation.
 
 In this tutorial you will learn how to:
 
@@ -14,7 +16,7 @@ In this tutorial you will learn how to:
 
 Note the following required accounts, prerequisites, and limitations before starting this tutorial:
 
-* You'll need access to the Kubernetes environment that you configured when going through [Kubernetes Quickstart](https://spiffe.io/spire/try/getting-started-k8s/). The Kubernetes environment must be able to expose an Ingress to the public internet. _Note: This is generally not possible for local Kubernetes environments such as Minikube._
+* You'll need access to the Kubernetes environment that you configured when going through [SPIRE from scratch on Kubernetes](https://spiffe.io/docs/latest/try/getting-started-k8s/). The Kubernetes environment must be able to expose an Ingress to the public internet. _Note: This is generally not possible for local Kubernetes environments such as Minikube._
 * You'll need the ability to configure a DNS A record for the SPIRE OIDC Discovery document endpoint (see [Part 2](#part-2-configure-dns-for-the-oidc-discovery-provider-ip-address)).
 
 # Part 1: Configure SPIRE Components
@@ -316,7 +318,7 @@ Now we are going to get an access token to use with Vault. We'll use a sample cl
 
 ### Get the JWT-SVID
 
-1. First, let's get the client pod name we created in the Kubernetes Getting Started Guide:
+1. First, let's get the client pod name we created in the manifests tutorial:
 
    ```console
    $ kubectl get pods
@@ -424,7 +426,7 @@ When you are finished running this tutorial, you can use the following commands 
 
 ## Kubernetes Cleanup
 
-Keep in mind that these commands will also remove the setup that you configured in the [Kubernetes Quickstart](https://spiffe.io/spire/try/getting-started-k8s/).
+Keep in mind that these commands will also remove the setup that you configured in [SPIRE from scratch on Kubernetes](https://spiffe.io/docs/latest/try/getting-started-k8s/).
 
 1. Delete the workload container:
 
